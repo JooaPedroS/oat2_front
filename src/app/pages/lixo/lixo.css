@@ -241,3 +241,82 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Meta da semana */
+.metas-opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: .6rem;
+  margin-bottom: 1rem;
+}
+.meta-opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .1rem;
+  padding: .8rem .5rem;
+  border: 1px solid #d8eadf;
+  border-radius: 12px;
+  background: #f7fbf8;
+  color: #3d5247;
+  cursor: pointer;
+  transition: all .2s;
+}
+.meta-opcao strong { font-size: 1.4rem; color: #1b4332; }
+.meta-opcao span { font-size: .8rem; color: #6b7f74; }
+.meta-opcao:hover {
+  border-color: #95d5b2;
+  transform: translateY(-2px);
+}
+.meta-opcao.ativo {
+  background: #2d6a4f;
+  border-color: #2d6a4f;
+  box-shadow: 0 6px 16px rgba(45, 106, 79, .25);
+}
+.meta-opcao.ativo strong,
+.meta-opcao.ativo span { color: #fff; }
+
+.barra { height: 12px; background: #e3efe8; border-radius: 999px; overflow: hidden; }
+.barra-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2d6a4f, #52b788);
+  border-radius: 999px;
+  transition: width .5s ease;
+}
+.meta-msg { margin: .75rem 0 0; font-size: .9rem; color: #3d5247; }
+.meta.batida { background: #d8f3dc; border-color: #95d5b2; }
+
+/* Link para o Perfil */
+.link-perfil {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #e3efe8;
+  border-radius: 16px;
+  text-decoration: none;
+  color: #1f2d27;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.link-perfil:hover {
+  transform: translateY(-3px);
+  border-color: #95d5b2;
+  box-shadow: 0 10px 24px rgba(27, 67, 50, .1);
+}
+.link-icone {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  color: #2d6a4f;
+  background: #d8f3dc;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+.link-info { flex: 1; display: flex; flex-direction: column; }
+.link-info strong { font-size: 1rem; }
+.link-info span { font-size: .85rem; color: #6b7f74; }
+.link-seta { font-size: 1.25rem; color: #2d6a4f; transition: transform .2s; }
+.link-perfil:hover .link-seta { transform: translateX(4px); }

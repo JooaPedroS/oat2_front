@@ -9,10 +9,11 @@ import { ItemList } from '../../components/lixo/item-list/item-list';
 
 import { RouterLink } from '@angular/router';
 import { AvisoService } from '../../services/aviso.service';
+import { MetaCard } from '../../components/lixo/meta-card/meta-card';
 
 @Component({
   selector: 'app-lixo',
-  imports: [CommonModule, ItemForm, ItemList, RouterLink],
+  imports: [CommonModule, ItemForm, ItemList, RouterLink, MetaCard],
   styleUrl: './lixo.css',
   templateUrl: './lixo.html',
 })
@@ -24,7 +25,8 @@ export class Lixo {
     os componentes-filho são apenas o form e a tabela. a lógica inteira fica no lixo e o service salva e busca
   */
   private itemService = inject(ItemService);
-  private avisos = inject(AvisoService)
+  private avisos = inject(AvisoService);
+
   hoje = new Date();
   categorias = Categorias;
 
@@ -76,6 +78,7 @@ export class Lixo {
     this.avisos.sucesso('Registro removido com sucesso');
   }
 
+  // filtro da lista
   itensFiltrados = computed(() => {
     const f = this.filtro();
     return f === 'todos'
@@ -95,7 +98,7 @@ export class Lixo {
     return { texto: `${c.icone} ${c.nome}` };
   });
 
-  // ---------- Gráfico por categoria ----------
+  // gráfico
   grafico = computed(() => {
     const linhas = Categorias.map((c) => ({
       ...c,
@@ -107,4 +110,31 @@ export class Lixo {
     const maior = Math.max(1, ...linhas.map((l) => l.qtd));
     return linhas.map((l) => ({ ...l, pct: (l.qtd / maior) * 100 }));
   });
+
+  //metas
+
+  // A semana começa na segunda-feira, à meia-noite
+  private inicioDaSemana(): number {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+    return d.getTime();
+  }
+
+  // quantos itens foram depositados desde segunda (usa itens() para contar também os ocultos)
+  feitosNaSemana = computed(() => {
+    const inicio = this.inicioDaSemana();
+    return this.itens().filter(
+      (i) => i.depositado && i.depositadoEm && new Date(i.depositadoEm).getTime() >= inicio,
+    ).length;
+  });
+
+  // true quando os depositados da semana alcançam a meta
+  metaBatida = computed(() => this.feitosNaSemana() >= this.meta());
+
+  // troca a meta e salva no navegador
+  escolherMeta(valor: number) {
+    this.meta.set(valor);
+    this.itemService.salvarMeta(valor);
+  }
 }

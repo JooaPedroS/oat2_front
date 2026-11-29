@@ -1,0 +1,31 @@
+<section class="panel meta" [class.batida]="batida()">
+  <h2 class="titulo"><i class="fa-solid fa-bullseye"></i> Meta da semana</h2>
+
+  <div class="opcoes" role="radiogroup" aria-label="Escolha sua meta semanal">
+    @for (o of opcoes; track o.valor) {
+      <button
+        type="button"
+        class="opcao"
+        role="radio"
+        [class.ativo]="meta() === o.valor"
+        [attr.aria-checked]="meta() === o.valor"
+        (click)="escolher.emit(o.valor)"
+      >
+        <strong>{{ o.valor }}</strong>
+        <span>{{ o.nome }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="barra">
+    <div class="barra-fill" [style.width.%]="progresso() * 100"></div>
+  </div>
+
+  <p class="msg">
+    @if (batida()) {
+      Meta batida! Você depositou {{ feitos() }} itens esta semana.
+    } @else {
+      {{ feitos() }} de {{ meta() }} itens · faltam {{ faltam() }}
+    }
+  </p>
+</section>

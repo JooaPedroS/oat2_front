@@ -17,9 +17,14 @@
     <span>Total: {{ total() }} itens</span>
   </section>
 
-  <section class="metas">
-    <a class="btn btn-success" routerLink="/metas">Ir para Metas</a>
-  </section>
+  <!-- Meta da semana -->
+  <app-meta-card
+    [meta]="meta()"
+    [feitos]="feitosNaSemana()"
+    [batida]="metaBatida()"
+    (escolher)="escolherMeta($event)"
+  />
+
   <!-- Formulário -->
   <app-item-form (adicionarItem)="adicionar($event)" />
 
@@ -59,26 +64,13 @@
     />
   </section>
 
-  <!-- Gráfico -->
-  <section class="panel">
-    <h2 class="titulo"><i class="fa-solid fa-graph"></i> Itens por categoria</h2>
-
-    <div class="grafico">
-      @for (l of grafico(); track l.chave) {
-        <div class="linha">
-          <span class="rotulo">
-            <span class="icone" [innerHTML]="l.icone"></span> {{ l.nome }}
-          </span>
-
-          <div class="trilho">
-            <div class="fill" [style.width.%]="l.pct"></div>
-          </div>
-
-          <span class="valor">{{ l.qtd }}</span>
-        </div>
-      } @empty {
-        <p class="nota">Cadastre itens para ver o gráfico.</p>
-      }
+  <!-- Link para os gráficos (no Perfil) -->
+  <a class="link-perfil" routerLink="/perfil">
+    <div class="link-icone"><i class="fa-solid fa-chart-column"></i></div>
+    <div class="link-info">
+      <strong>Veja seus gráficos</strong>
+      <span>Acompanhe sua evolução por categoria no Perfil</span>
     </div>
-  </section>
+    <span class="link-seta">→</span>
+  </a>
 </main>
