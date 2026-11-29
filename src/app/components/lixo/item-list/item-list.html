@@ -1,7 +1,5 @@
 <div class="tabela-wrap">
-
   <table class="lista table align-middle">
-
     <thead>
       <tr>
         <th>Nome</th>
@@ -10,19 +8,14 @@
         <th class="acoes-col">Ações</th>
       </tr>
     </thead>
-
     <tbody>
       @for (item of itensVisiveis(); track item.nome) {
         <tr [class.comprado]="item.depositado">
-
           <td class="nome">{{ item.nome | titlecase }}</td>
-
           <td>{{ item.quantidade }}</td>
-
           <td>
             <span class="tag">{{ item.categoria }}</span>
           </td>
-
           <td class="acoes">
             <button
               class="alternar"
@@ -35,25 +28,14 @@
                 Não depositado
               }
             </button>
-
-            <button
-              class="remover"
-              (click)="removerItem.emit(item)"
-              aria-label="Remover"
-            >
-              ✕
-            </button>
+            <button class="remover" (click)="removerItem.emit(item)" aria-label="Remover">✕</button>
           </td>
-
         </tr>
       } @empty {
         <tr>
-          <td colspan="4" class="vazio">
-            Sua lista está vazia.
-          </td>
+          <td colspan="4" class="vazio">Sua lista está vazia.</td>
         </tr>
       }
     </tbody>
-
   </table>
 </div>

@@ -153,3 +153,8 @@ src/app/
 ## Repositório
 
 [github.com/JooaPedroS/oat2_front](https://github.com/JooaPedroS/oat2_front)
+
+## Site upado na vercel
+
+[https://oat2-front.vercel.app/](https://oat2-front.vercel.app/)
+
