@@ -18,6 +18,7 @@ export class ItemService {
 
   private itensIniciais: Item[] = [
     // para testes, fiquei com preguiça de tirar do código, então zerei a lista de itens iniciais
+    /*
     {
       nome: 'Embalagem do Boneco do Luccas Neto',
       quantidade: 10000,
@@ -25,6 +26,7 @@ export class ItemService {
       depositado: false,
       visivel: true,
     },
+    */
   ];
 
   // Busca os dados
