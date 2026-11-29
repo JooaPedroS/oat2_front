@@ -131,12 +131,17 @@ src/app/
 ├── pages/
 │   ├── lixo/              # Página principal
 │   └── perfil/            # Perfil e gráficos
+│   └── not-found/         # Erro 404
 │
 ├── components/
 │   └── lixo/
 │       ├── item-form/     # Cadastro de itens
 │       ├── item-list/     # Lista de materiais
 │       └── meta-card/     # Meta semanal
+│   └── header/            # Navegador 
+│
+├── core/
+│   └── user.guard.ts      # Middleware para Cadastro
 │
 └── services/
     ├── item.service.ts       # Itens e metas
