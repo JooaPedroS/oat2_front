@@ -8,7 +8,6 @@ import { Register } from './pages/register/register';
 import { Perfil } from './pages/perfil/perfil';
 import { NotFound } from './pages/not-found/not-found';
 import { Home } from './pages/home/home';
-import { Metas } from './pages/metas/metas';
 
 export const routes: Routes = [
   {
@@ -33,13 +32,7 @@ export const routes: Routes = [
         title: "Gerenciador de lixo | EcoApp",
         canActivate: [userGuard],
       },
-      {
-        path: 'metas',
-        component: Metas,
-        title: "Gerenciador de Metas | EcoApp",
-        canActivate: [userGuard],
-      },
-
+      
       { path: 'perfil', component: Perfil, title: 'Meu perfil | EcoApp', canActivate: [userGuard] },
 
       { path: '**', component: NotFound, title: 'Página não encontrada | EcoApp' },

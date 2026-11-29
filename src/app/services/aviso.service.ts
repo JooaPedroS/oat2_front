@@ -41,20 +41,24 @@ export class AvisoService {
     return this.toast('info', mensagem, cor);
   }
 
-  // Caixa de confirmação antes de ações perigosas. Devolve true se o usuário confirmou.
-  async confirmar(titulo: string, texto = '', botao = 'Sim, remover'): Promise<boolean> {
-    const r = await Swal.fire({
-      icon: 'warning',
-      title: titulo,
-      text: texto,
-      showCancelButton: true,
-      confirmButtonText: botao,
-      cancelButtonText: 'Cancelar',
-      confirmButtonColor: '#2d6a4f',
-      cancelButtonColor: '#8aa096',
-      reverseButtons: true,
-      focusCancel: true,
-    });
-    return r.isConfirmed;
-  }
+  // Modal para ações que apagam dados. Devolve true se o usuário confirmou.
+async confirmar(
+  titulo: string,
+  texto: string,
+  botao = 'Sim, apagar tudo',
+): Promise<boolean> {
+  const r = await Swal.fire({
+    icon: 'warning',
+    title: titulo,
+    html: texto,
+    showCancelButton: true,
+    confirmButtonText: botao,
+    cancelButtonText: 'Cancelar',
+    confirmButtonColor: '#c0392b', // vermelho: ação destrutiva
+    cancelButtonColor: '#8aa096',
+    reverseButtons: true,
+    focusCancel: true, // Enter não confirma sem querer
+  });
+  return r.isConfirmed;
+}
 }

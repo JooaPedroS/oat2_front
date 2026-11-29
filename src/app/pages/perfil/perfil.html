@@ -1,21 +1,105 @@
-<main class="perfilInicio">
-  <header>
-    <div class="avatar">{{ username[0] }}</div>
-    <span class="badge">Meu perfil</span>
-    <h1>{{ username }}</h1>
-  </header>
+<main class="pagina">
+  <!-- Topo -->
+  <section class="perfilInicio">
+    <header>
+      <div class="avatar">{{ username[0] }}</div>
+      <span class="badge">Meu perfil</span>
+      <h1>{{ username }}</h1>
+    </header>
 
-  <section class="stats">
-    <div class="stat">
-      <strong>{{ depositados }}</strong>
-      <span>Lixo depositado</span>
+    <div class="stats">
+      <div class="stat">
+        <strong>{{ depositados() }}</strong>
+        <span>Total depositado</span>
+      </div>
+      <div class="stat">
+        <strong>{{ semana().totalEsta }}</strong>
+        <span>Esta semana</span>
+      </div>
+      <div class="stat">
+        <strong>{{ esteMes() }}</strong>
+        <span>Este mês</span>
+      </div>
     </div>
   </section>
 
-  <!--botão de sair-->
-  <section class="acoes">
-    <button class="btn btn-secundario" (click)="sair()">Sair</button>
+  <!-- Gráfico 1: por categoria -->
+  <section class="panel">
+    <h2 class="titulo"><i class="fa-solid fa-chart-bar"></i> O que você já depositou</h2>
+
+    <div class="grafico">
+      @for (l of porCategoria(); track l.chave) {
+        <div class="linha">
+          <span class="rotulo">
+            <span class="icone" [innerHTML]="l.icone"></span> {{ l.nome }}
+          </span>
+          <div class="trilho">
+            <div class="fill" [style.width.%]="l.pct"></div>
+          </div>
+          <span class="valor">{{ l.qtd }}</span>
+        </div>
+      } @empty {
+        <p class="nota">Deposite itens na lista para ver o gráfico.</p>
+      }
+    </div>
   </section>
 
- 
+  <!-- Gráfico 2: semana atual x passada -->
+  <section class="panel">
+    <h2 class="titulo"><i class="fa-solid fa-calendar-week"></i> Semana atual x semana passada</h2>
+
+    <div class="comparacao">
+      <div class="comp-num">
+        <strong>{{ semana().totalEsta }}</strong>
+        <span>esta semana</span>
+      </div>
+      <div class="comp-num passada">
+        <strong>{{ semana().totalPassada }}</strong>
+        <span>semana passada</span>
+      </div>
+      <span class="variacao" [class]="variacao().tipo">{{ variacao().texto }}</span>
+    </div>
+
+    <div class="colunas">
+      @for (d of semana().dias; track d.nome) {
+        <div class="coluna">
+          <div class="par">
+            <div class="barra passada" [style.height.%]="d.pctPassada" [title]="d.passada + ' na semana passada'"></div>
+            <div class="barra esta" [style.height.%]="d.pctEsta" [title]="d.esta + ' esta semana'"></div>
+          </div>
+          <span class="dia">{{ d.nome }}</span>
+        </div>
+      }
+    </div>
+
+    <div class="legenda">
+      <span><i class="ponto passada"></i> Semana passada</span>
+      <span><i class="ponto esta"></i> Esta semana</span>
+    </div>
+  </section>
+
+  <!-- Gráfico 3: por mês -->
+  <section class="panel">
+    <h2 class="titulo"><i class="fa-solid fa-chart-column"></i> Depósitos por mês</h2>
+
+    <div class="colunas">
+      @for (m of meses(); track m.rotulo + m.ano) {
+        <div class="coluna">
+          <span class="topo">{{ m.qtd }}</span>
+          <div class="par">
+            <div class="barra mes" [style.height.%]="m.pct"></div>
+          </div>
+          <span class="dia">{{ m.rotulo }}</span>
+        </div>
+      }
+    </div>
+    <p class="nota">Últimos 6 meses.</p>
+  </section>
+
+  <!-- Sair -->
+  <section class="acoes">
+    <button class="btn-sair" (click)="sair()">
+      <i class="fa-solid fa-right-from-bracket"></i> Sair da conta
+    </button>
+  </section>
 </main>
