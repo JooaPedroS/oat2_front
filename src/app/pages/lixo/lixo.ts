@@ -46,6 +46,8 @@ export class Lixo {
   adicionar(novo: Item) {
     this.itens.update((lista) => [...lista, novo]);
 
+    // lembra o usuário de que só depositar faz o item contar
+    this.avisos.info('Item adicionado! Marque como depositado para contar na meta e nos gráficos.');
     this.itemService.salvar(this.itens());
   }
 
