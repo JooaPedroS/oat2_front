@@ -9,7 +9,7 @@ Projeto desenvolvido para a disciplina de Desenvolvimento Front-end (OAT: Aplica
 | Nome | GitHub |
 |---|---|
 | João Pedro S. | [@JooaPedroS](https://github.com/JooaPedroS) |
-| Nome do(a) colega | [@usuario-github](https://github.com/usuario-github) |
+| João Victor Alves Coelho | [@JoaoVictorAlvesCoelho ](https://github.com/JoaoVictorAlvesCoelho) |
 
 ## Sobre o projeto
 
